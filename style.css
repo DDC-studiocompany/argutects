@@ -1,0 +1,159 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #10131b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding-bottom: 85px;
+}
+
+.header {
+  background: #181d29;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  color: #8ca8ff;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  color: white;
+  background: #293248;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 7px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 15px;
+}
+
+.welcome {
+  padding: 25px 15px;
+}
+
+.welcome h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: #8ca8ff;
+}
+
+.create-post,
+.post {
+  background: #1b2230;
+  padding: 17px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.create-post h3 {
+  margin-bottom: 12px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  background: #101722;
+  color: white;
+  border: 1px solid #343e52;
+  border-radius: 10px;
+  padding: 12px;
+  resize: vertical;
+  font: inherit;
+  margin-bottom: 12px;
+}
+
+#postButton {
+  background: #536fff;
+  font-weight: bold;
+}
+
+.feed h2 {
+  margin-bottom: 15px;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #536fff;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.post-user p {
+  color: #9aa5b8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.post-actions button {
+  font-size: 12px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #181d29;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 3px;
+  border-top: 1px solid #30394b;
+}
+
+.bottom-nav button {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 18px;
+}
+
+.bottom-nav span {
+  font-size: 10px;
+}
+
+button:active {
+  opacity: 0.7;
+}

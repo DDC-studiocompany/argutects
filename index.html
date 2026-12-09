@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b">
+  <title>Argutects - Social Media</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>ARGUTECTS</h1>
+    <div class="header-actions">
+      <button aria-label="Cari">⌕</button>
+      <button aria-label="Notifikasi">♧</button>
+      <button aria-label="Profil">👤</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Selamat datang di Argutects</h2>
+      <p>Connect. Create. Share.</p>
+    </section>
+
+    <section class="create-post">
+      <h3>Apa yang sedang kamu pikirkan?</h3>
+      <textarea placeholder="Tulis postingan publik..."></textarea>
+      <button id="postButton">Publikasikan</button>
+    </section>
+
+    <section class="feed">
+      <h2>Beranda</h2>
+      <div id="posts">
+        <article class="post">
+          <div class="post-user">
+            <div class="avatar">A</div>
+            <div>
+              <strong>Argutects</strong>
+              <p>Postingan resmi · Publik</p>
+            </div>
+          </div>
+          <p>Selamat datang! Ini adalah awal dari Argutects.</p>
+          <div class="post-actions">
+            <button class="likeButton">♡ Like <span>0</span></button>
+            <button class="commentButton">Komentar</button>
+            <button class="subscribeButton">Subscribe</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button>⌂<span>Beranda</span></button>
+    <button>▣<span>Shorts</span></button>
+    <button>＋<span>Buat</span></button>
+    <button>◉<span>Live</span></button>
+    <button>♙<span>Profil</span></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
