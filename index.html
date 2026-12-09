@@ -25,30 +25,39 @@
       <p>Connect. Create. Share.</p>
     </section>
 
+    <section class="auth-panel">
+      <h2>Akun Argutects</h2>
+
+      <input id="usernameInput"
+        type="text" placeholder="Nama pengguna">
+
+      <input id="emailInput"
+        type="email" placeholder="Alamat email">
+
+      <input id="passwordInput"
+        type="password" placeholder="Password">
+
+      <button id="signupButton">Daftar</button>
+      <button id="loginButton">Login</button>
+      <button id="logoutButton" hidden>Logout</button>
+
+      <p id="authStatus">Silakan login atau daftar.</p>
+    </section>
+
     <section class="create-post">
       <h3>Apa yang sedang kamu pikirkan?</h3>
-      <textarea placeholder="Tulis postingan publik..."></textarea>
-      <button id="postButton">Publikasikan</button>
+      <textarea id="postContent"
+        placeholder="Tulis postingan publik..."
+        maxlength="2000"></textarea>
+      <button id="postButton" disabled>
+        Publikasikan
+      </button>
     </section>
 
     <section class="feed">
       <h2>Beranda</h2>
       <div id="posts">
-        <article class="post">
-          <div class="post-user">
-            <div class="avatar">A</div>
-            <div>
-              <strong>Argutects</strong>
-              <p>Postingan resmi · Publik</p>
-            </div>
-          </div>
-          <p>Selamat datang! Ini adalah awal dari Argutects.</p>
-          <div class="post-actions">
-            <button class="likeButton">♡ Like <span>0</span></button>
-            <button class="commentButton">Komentar</button>
-            <button class="subscribeButton">Subscribe</button>
-          </div>
-        </article>
+        <p>Memuat postingan...</p>
       </div>
     </section>
   </main>
@@ -61,6 +70,7 @@
     <button>♙<span>Profil</span></button>
   </nav>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>
