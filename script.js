@@ -29,7 +29,7 @@ function showStatus(message) {
   authStatus.textContent = message;
 }
 
-// DAFTAR AKUN
+// DAFTAR
 signupButton.addEventListener("click", async () => {
   const username = usernameInput.value.trim();
   const email = emailInput.value.trim();
@@ -58,11 +58,11 @@ signupButton.addEventListener("click", async () => {
     return;
   }
 
-  if (data.session) {
-    showStatus("Pendaftaran berhasil!");
-  } else {
-    showStatus("Periksa email untuk konfirmasi akun.");
-  }
+  showStatus(
+    data.session
+      ? "Pendaftaran berhasil!"
+      : "Periksa email untuk konfirmasi akun."
+  );
 });
 
 // LOGIN
@@ -84,7 +84,6 @@ loginButton.addEventListener("click", async () => {
   currentUser = data.user;
   updateAuthUI();
   await loadPosts();
-
   showStatus("Berhasil login!");
 });
 
@@ -99,10 +98,11 @@ logoutButton.addEventListener("click", async () => {
 
   currentUser = null;
   updateAuthUI();
+  await loadPosts();
   showStatus("Kamu sudah logout.");
 });
 
-// STATUS AKUN
+// TAMPILAN AKUN
 function updateAuthUI() {
   const loggedIn = Boolean(currentUser);
 
@@ -117,63 +117,116 @@ function updateAuthUI() {
   postButton.disabled = !loggedIn;
 }
 
-// MEMUAT POSTINGAN PUBLIK
+// MEMUAT POSTINGAN DAN LIKE
 async function loadPosts() {
   posts.textContent = "Memuat postingan...";
 
-  const { data, error } = await supabaseClient
-    .from("posts")
-    .select("id, username, content, created_at")
-    .order("created_at", { ascending: false });
+  const { data: postData, error: postError } =
+    await supabaseClient
+      .from("posts")
+      .select("id, username, content, created_at")
+      .order("created_at", { ascending: false });
 
-  if (error) {
-    posts.textContent = "Gagal memuat: " + error.message;
+  if (postError) {
+    posts.textContent = "Gagal memuat: " + postError.message;
+    return;
+  }
+
+  const { data: likeData, error: likeError } =
+    await supabaseClient
+      .from("likes")
+      .select("post_id, user_id");
+
+  if (likeError) {
+    posts.textContent = "Gagal memuat Like: " + likeError.message;
     return;
   }
 
   posts.replaceChildren();
 
-  if (data.length === 0) {
+  if (postData.length === 0) {
     posts.textContent = "Belum ada postingan.";
     return;
   }
 
-  data.forEach((item) => {
+  postData.forEach((item) => {
     const article = document.createElement("article");
     article.className = "post";
 
     const user = document.createElement("strong");
     user.textContent = item.username;
 
-    const content = document.createElement("p");
-    content.className = "post-content";
-    content.textContent = item.content;
-
     const date = document.createElement("p");
     date.textContent = new Date(
       item.created_at
     ).toLocaleString("id-ID");
 
+    const content = document.createElement("p");
+    content.className = "post-content";
+    content.textContent = item.content;
+
     const actions = document.createElement("div");
     actions.className = "post-actions";
 
-    const like = document.createElement("button");
-    like.className = "likeButton";
-    like.textContent = "♡ Like 0";
+    const postLikes = likeData.filter(
+      like => like.post_id === item.id
+    );
 
-    const comment = document.createElement("button");
-    comment.textContent = "Komentar";
-    comment.addEventListener("click", () => {
-      alert("Fitur komentar akan dikembangkan.");
+    const liked = currentUser
+      ? postLikes.some(
+          like => like.user_id === currentUser.id
+        )
+      : false;
+
+    const likeButton = document.createElement("button");
+
+    likeButton.textContent =
+      (liked ? "❤️ " : "♡ ") +
+      "Like " + postLikes.length;
+
+    likeButton.disabled = !currentUser;
+
+    likeButton.addEventListener("click", async () => {
+      likeButton.disabled = true;
+
+      let result;
+
+      if (liked) {
+        result = await supabaseClient
+          .from("likes")
+          .delete()
+          .eq("post_id", item.id)
+          .eq("user_id", currentUser.id);
+      } else {
+        result = await supabaseClient
+          .from("likes")
+          .insert({
+            post_id: item.id,
+            user_id: currentUser.id
+          });
+      }
+
+      if (result.error) {
+        showStatus("Like gagal: " + result.error.message);
+      } else {
+        await loadPosts();
+      }
     });
 
-    const subscribe = document.createElement("button");
-    subscribe.textContent = "Subscribe";
-    subscribe.addEventListener("click", () => {
-      alert("Fitur Subscribe akan dikembangkan.");
-    });
+    const commentButton = document.createElement("button");
+    commentButton.textContent = "Komentar";
+    commentButton.disabled = true;
 
-    actions.append(like, comment, subscribe);
+    const subscribeButton = document.createElement("button");
+    subscribeButton.textContent = "Subscribe";
+    subscribeButton.disabled = true;
+
+    actions.append(
+      likeButton,
+      commentButton,
+      subscribeButton
+    );
+
     article.append(user, date, content, actions);
     posts.append(article);
   });
@@ -189,12 +242,9 @@ postButton.addEventListener("click", async () => {
   const content = textarea.value.trim();
 
   if (!content) {
-    alert("Tuliskan sesuatu terlebih dahulu!");
+    showStatus("Tuliskan sesuatu terlebih dahulu.");
     return;
   }
-
-  const username =
-    currentUser.user_metadata?.username || "Pengguna";
 
   postButton.disabled = true;
 
@@ -202,24 +252,24 @@ postButton.addEventListener("click", async () => {
     .from("posts")
     .insert({
       user_id: currentUser.id,
-      username: username,
-      content: content
+      username:
+        currentUser.user_metadata?.username || "Pengguna",
+      content
     });
 
   postButton.disabled = false;
 
   if (error) {
-    showStatus("Gagal membuat postingan: " + error.message);
+    showStatus("Gagal: " + error.message);
     return;
   }
 
   textarea.value = "";
   showStatus("Postingan berhasil diterbitkan!");
-
   await loadPosts();
 });
 
-// MEMULIHKAN SESI LOGIN
+// MEMULIHKAN LOGIN
 async function initializeApp() {
   const { data, error } =
     await supabaseClient.auth.getSession();
@@ -230,14 +280,13 @@ async function initializeApp() {
   }
 
   currentUser = data.session?.user || null;
-
   updateAuthUI();
   await loadPosts();
 }
 
 initializeApp();
 
-// MEMANTAU PERUBAHAN LOGIN
+// MEMANTAU LOGIN
 supabaseClient.auth.onAuthStateChange(
   (_event, session) => {
     currentUser = session?.user || null;
