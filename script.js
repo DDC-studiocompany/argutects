@@ -17,7 +17,11 @@ const passwordInput = document.getElementById("passwordInput");
 const signupButton = document.getElementById("signupButton");
 const loginButton = document.getElementById("loginButton");
 const logoutButton = document.getElementById("logoutButton");
+const googleLoginButton =
+  document.getElementById("googleLoginButton");
 
+const appleLoginButton =
+  document.getElementById("appleLoginButton");
 const authStatus = document.getElementById("authStatus");
 const postButton = document.getElementById("postButton");
 const textarea = document.getElementById("postContent");
